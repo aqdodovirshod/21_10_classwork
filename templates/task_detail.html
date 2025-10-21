@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Task detail</h1>
+    <div class="item">
+        <h1>{{task.title}}</h1>
+        <h2>{{task.description}}</h2>
+        <h2>{{task.user.username}}</h2>
+        <p> {{task.due_date}} </p>
+        <p> {{task.get_status_display}} </p>
+        <p> {{task.is_completed}} </p>
+        <p> {{task.is_active}} </p>
+        <p> {{task.created_at}} </p>
+    </div>
+    <form method="post" action="{% url 'task-delete' task.id %}">
+        {% csrf_token %}
+        <a href="{% url 'get-tasks' %}">Go back</a>
+        <input type="submit" value="Delete">
+    </form>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Add new task</h1>
+    <div class="create-task">
+        <form method="post">
+            {% csrf_token %}
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" required value="{{task.title}}"><br>
+            <label for="description">Description</label>
+            <input type="text" id="description" name="description" required value="{{task.description}}"><br>
+            <label for="due_date">Due date</label>
+            <input type="datetime" id="due_date" name="due_date" required value="{{task.due_date}}"><br>
+            <label for="user">User</label>
+            <select name="user_id" id="user">
+                {% for user in users %}
+                <option value="{{user.id}}">{{user.username}}</option>
+                {% endfor %}
+            </select><br>
+    
+            <label for="status">Status</label>
+            <select name="status" id="status" required>
+                <option value="TO_DO" {% if task.status == "TO_DO" %}selected{% endif %}>to_do</option>
+                <option value="IS_ACTIVE" {% if task.status == "IS_ACTIVE" %}selected{% endif %}>is_active</option>
+                <option value="DONE" {% if task.status == 'DONE' %}selected{% endif %}>done</option>
+                <option value="CANCELED" {% if task.status == 'CANCELED' %}selected{% endif %}>canceled</option>
+            </select><br>
+    
+            <a href="{% url 'get-tasks' %}">Cancel</a>
+            <input type="submit" value="Save">
+    
+        </form>
+    </div>
+</body>
+</html>
